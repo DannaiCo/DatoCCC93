@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Marcador</title>
+    <meta http-equiv="refresh" content="60" />
+    <meta name="viewport" content="width=3840, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <!-- ✅ Fuente Dela Gothic One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        overflow: hidden;
+        font-family: "Dela Gothic One", sans-serif; /* ✅ aplicada global */
+      }
+
+      video#fondo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      .wrapper {
+        width: 3840px;
+        height: 542px;
+        position: relative;
+        margin: 0 auto;
+        transform: scale(1);
+        transform-origin: top left;
+      }
+
+      .contenedor-marcador {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .score {
+        position: absolute;
+        font-size: 170px;
+        font-weight: 400; /* ✅ correcto para esta fuente */
+        color: #ffffff;
+      }
+
+      #score-brasil {
+        left: 2400px;
+        top: 205px;
+        transform: translate(-50%, -50%);
+      }
+
+      #score-colombia {
+        left: 2890px;
+        top: 205px;
+        transform: translate(-50%, -50%);
+      }
+
+      /* ✅ NUEVO: contenedor de frases */
+      .contenedor-frase {
+        position: absolute;
+        top: 200px;
+        left: 500px;
+        width: 1500px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+
+      #frase {
+        font-size: 100px;
+        color: white;
+        font-family: "Dela Gothic One", sans-serif;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <video autoplay muted loop id="fondo">
+      <source src="fondo.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+
+    <div class="wrapper">
+      <div class="contenedor-marcador">
+        <div id="score-brasil" class="score">-</div>
+        <div id="score-colombia" class="score">-</div>
+
+        <!-- ✅ FRASES -->
+        <div class="contenedor-frase">
+          <div id="frase">Cargando frase...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ✅ FRASES ROTANDO
+      const frases = [
+        "Aún estás a tiempo de empezar de nuevo.",
+        "Perdonar también te libera.",
+        "Agradecer cambia el día.",
+        "Alguien necesita tu ayuda hoy.",
+        "Una palabra amable cambia el día.",
+        "Hoy puedes elegir la calma.",
+        "Lo simple también transforma.",
+        "Ayudar también te cambia.",
+        "Un momento de silencio ayuda."
+      ];
+
+      const elemento = document.getElementById("frase");
+
+      function cambiarFrase() {
+        const randomIndex = Math.floor(Math.random() * frases.length);
+        elemento.textContent = frases[randomIndex];
+      }
+
+      cambiarFrase();
+      setInterval(cambiarFrase, 5000);
+
+      // ✅ MARCADOR (igual que el tuyo)
+      async function cargarMarcador() {
+        try {
+          const response = await fetch(
+            "https://raw.githubusercontent.com/DannaiCo/Marcador-eliminatoria/main/Fuente%20de%20Marcador.html"
+          );
+          const contenido = await response.text();
+
+          const tempDiv = document.createElement("div");
+          tempDiv.innerHTML = contenido;
+
+          const brasil = tempDiv.querySelector("#score-brasil").innerText;
+          const colombia = tempDiv.querySelector("#score-colombia").innerText;
+
+          document.getElementById("score-brasil").innerText = brasil;
+          document.getElementById("score-colombia").innerText = colombia;
+        } catch (e) {
+          document.getElementById("score-brasil").innerText = "?";
+          document.getElementById("score-colombia").innerText = "?";
+        }
+      }
+
+      cargarMarcador();
+    </script>
+  </body>
+</html>
